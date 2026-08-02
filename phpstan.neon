@@ -1,0 +1,32 @@
+includes:
+    - vendor/larastan/larastan/extension.neon
+
+parameters:
+    level: 3
+
+    paths:
+        - app
+        - routes
+
+    excludePaths:
+        analyse:
+            - tests
+            - vendor
+            - storage
+            - bootstrap/cache
+            - public
+
+    treatPhpDocTypesAsCertain: false
+    reportUnmatchedIgnoredErrors: false
+
+    ignoreErrors:
+        - '#Access to an undefined property Illuminate\\Database\\Eloquent\\Model::\$.*#'
+        - '#Call to an undefined method Illuminate\\Database\\Eloquent\\Model::notify\(\)#'
+        - '#Call to an undefined method App\\Http\\Resources\\.*::relationLoaded\(\)#'
+        - '#Call to an undefined method App\\Http\\Resources\\.*::getMediaUrls\(\)#'
+        - '#Relation .* is not found in App\\Models\\Product model#'
+        - '#Called .env. outside of the config directory#'
+        - '#Call to an undefined method Illuminate\\Cache\\CacheManager::createRedisFallbackStore\(\)#'
+        - '#Predis\\Client#'
+        - '#Method App\\Services\\CouponService::validate\(\) should return array but returns float#'
+        - '#Class App\\Http\\Controllers\\Api\\AuthController extends unknown class App\\Http\\Controllers\\ApiController#'

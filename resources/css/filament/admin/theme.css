@@ -1,0 +1,593 @@
+@import '../../../../vendor/filament/filament/resources/css/theme.css';
+
+@source '../../../../app/Filament/**/*';
+@source '../../../../app/Livewire/**/*';
+@source '../../../../resources/views/**/*.blade.php';
+@source '../../../../resources/views/components/**/*.blade.php';
+@source '../../../../resources/views/livewire/**/*.blade.php';
+@source '../../../../resources/views/vendor/filament/**/*.blade.php';
+@source '../../../../resources/views/vendor/filament-panels/**/*.blade.php';
+
+/* ============================================
+   CSS VARIABLES - Light & Dark Modes
+   ============================================ */
+:root {
+    --fi-admin-bg-1: #ffffff;
+    --fi-admin-bg-2: #f8fafc;
+    --fi-admin-surface: rgba(0, 0, 0, 0.03);
+    --fi-admin-surface-hover: rgba(0, 0, 0, 0.06);
+    --fi-admin-border: rgba(0, 0, 0, 0.08);
+    --fi-admin-border-strong: rgba(0, 0, 0, 0.15);
+    --fi-admin-text: #0f172a;
+    --fi-admin-text-soft: #64748b;
+    --fi-admin-brand: #2563eb;
+    --fi-admin-brand-dark: #1d4ed8;
+    --fi-admin-primary: #3b82f6;
+    --fi-admin-shadow: 0 4px 15px rgba(0, 0, 0, 0.05);
+    --fi-admin-shadow-heavy: 0 10px 30px rgba(0, 0, 0, 0.1);
+    --sidebar-width: 16rem;
+}
+
+.dark {
+    --fi-admin-bg-1: #0f172a;
+    --fi-admin-bg-2: #1e293b;
+    --fi-admin-surface: rgba(255, 255, 255, 0.06);
+    --fi-admin-surface-hover: rgba(255, 255, 255, 0.10);
+    --fi-admin-border: rgba(148, 163, 184, 0.15);
+    --fi-admin-border-strong: rgba(148, 163, 184, 0.25);
+    --fi-admin-text: #f1f5f9;
+    --fi-admin-text-soft: #94a3b8;
+    --fi-admin-brand: #f59e0b;
+    --fi-admin-brand-dark: #d97706;
+    --fi-admin-primary: #3b82f6;
+    --fi-admin-shadow: 0 4px 20px rgba(0, 0, 0, 0.35);
+    --fi-admin-shadow-heavy: 0 8px 40px rgba(0, 0, 0, 0.5);
+}
+
+/* ============================================
+   TOPBAR SHELL - Single Row Flex
+   ============================================ */
+.fi-topbar-ctn {
+    position: sticky;
+    top: 0;
+    z-index: 50;
+    background: linear-gradient(135deg, var(--fi-admin-bg-1) 0%, var(--fi-admin-bg-2) 100%);
+    border-bottom: 1px solid var(--fi-admin-border);
+    box-shadow: var(--fi-admin-shadow);
+    backdrop-filter: blur(12px);
+}
+
+.fi-topbar {
+    background: transparent;
+    border-bottom: none;
+    min-height: 60px;
+    padding: 0.5rem 1.25rem;
+    max-width: 1600px;
+    margin: 0 auto;
+    display: flex !important;
+    flex-direction: row !important;
+    align-items: center !important;
+    justify-content: space-between !important;
+    flex-wrap: nowrap !important;
+    gap: 0.875rem;
+}
+
+/* ============================================
+   TOPBAR LAYOUT (Custom Wrapper)
+   ============================================ */
+.fi-topbar-custom-wrap {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    width: 100%;
+    gap: 1rem;
+}
+
+.fi-topbar-custom-start {
+    display: flex;
+    align-items: center;
+    gap: 0.625rem;
+    flex-shrink: 0;
+}
+
+.fi-topbar-custom-center {
+    flex: 0 1 380px;
+    display: flex;
+    justify-content: center;
+    margin: 0 auto;
+}
+
+.fi-topbar-custom-end {
+    display: flex;
+    align-items: center;
+    gap: 0.5rem;
+    flex-shrink: 0;
+}
+
+.custom-avatar-link img,
+.custom-avatar-link div {
+    width: 32px !important;
+    height: 32px !important;
+    border-radius: 50% !important;
+    border: 2px solid var(--fi-admin-primary) !important;
+    padding: 2px;
+    background: var(--fi-admin-surface);
+}
+/* Topbar overrides for Frontend Look */
+.custom-admin-search-wrapper {
+    width: 100%;
+}
+.custom-admin-search-wrapper .fi-input-wrp {
+    background-color: white !important;
+    border-radius: 0.5rem !important;
+    overflow: hidden !important;
+    box-shadow: none !important;
+    border: none !important;
+    display: flex;
+}
+.custom-admin-search-wrapper .fi-input-wrp::after {
+    content: 'Search';
+    background-color: #2563eb;
+    color: white;
+    padding: 0 1.5rem;
+    display: flex;
+    align-items: center;
+    font-weight: bold;
+    font-size: 0.875rem;
+    cursor: pointer;
+}
+.custom-admin-search-wrapper input {
+    background-color: white !important;
+    color: #1f2937 !important;
+}
+.custom-admin-search-wrapper input::placeholder {
+    color: #9ca3af !important;
+}
+.custom-admin-search-wrapper .fi-input-wrp-icon {
+    display: none !important; /* hide default icon */
+}
+.custom-avatar-link {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Center Notification Custom 3D Animation */
+.fi-no-notification {
+    pointer-events: auto;
+    animation: flipIn3D 0.5s cubic-bezier(0.175, 0.885, 0.32, 1.275) forwards !important;
+    transform-style: preserve-3d;
+    perspective: 1000px;
+    box-shadow: 0 30px 60px -15px rgba(0, 0, 0, 0.6) !important;
+    border-radius: 1.25rem !important;
+    min-width: 320px;
+    margin: 0 auto;
+    border: 1px solid rgba(255, 255, 255, 0.1);
+}
+
+@keyframes flipIn3D {
+    0% { transform: perspective(600px) rotateX(60deg) scale(0.8); opacity: 0; }
+    40% { transform: perspective(600px) rotateX(-10deg) scale(1.05); opacity: 1; }
+    70% { transform: perspective(600px) rotateX(5deg) scale(0.98); opacity: 1; }
+    100% { transform: perspective(600px) rotateX(0deg) scale(1); opacity: 1; }
+}
+
+/* ============================================
+   VISIT STORE BUTTON
+   ============================================ */
+.fi-topbar-store-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.4rem !important;
+    padding: 0.4rem 0.75rem !important;
+    border-radius: 10px !important;
+    background: var(--fi-admin-surface) !important;
+    border: 1px solid var(--fi-admin-border) !important;
+    color: var(--fi-admin-text) !important;
+    font-size: 0.78rem !important;
+    font-weight: 700 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    transition: all 0.15s ease !important;
+    flex-shrink: 0 !important;
+}
+
+.fi-topbar-store-btn:hover {
+    background: var(--fi-admin-surface-hover) !important;
+    border-color: var(--fi-admin-border-strong) !important;
+    color: var(--fi-admin-brand) !important;
+}
+
+.fi-topbar-store-btn svg {
+    opacity: 0.6;
+    flex-shrink: 0;
+}
+
+/* ============================================
+   LOGO BLOCK
+   ============================================ */
+.fi-topbar-logo-link {
+    display: inline-flex !important;
+    align-items: center !important;
+    text-decoration: none !important;
+    flex-shrink: 0 !important;
+}
+
+.fi-topbar-logo {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.625rem;
+    border-radius: 10px;
+    background: linear-gradient(135deg, rgba(255,255,255,0.06) 0%, rgba(255,255,255,0.03) 100%);
+    border: 1px solid var(--fi-admin-border);
+    transition: all 0.2s ease;
+}
+
+.fi-topbar-logo-link:hover .fi-topbar-logo {
+    background: linear-gradient(135deg, rgba(255,255,255,0.09) 0%, rgba(255,255,255,0.05) 100%);
+    border-color: rgba(245, 158, 11, 0.3);
+}
+
+.fi-topbar-logo-icon {
+    width: 34px;
+    height: 34px;
+    border-radius: 8px;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    background: linear-gradient(135deg, var(--fi-admin-brand) 0%, var(--fi-admin-brand-dark) 100%);
+    color: #0f172a;
+    flex-shrink: 0;
+    box-shadow: 0 2px 8px rgba(245, 158, 11, 0.25);
+}
+
+.fi-topbar-logo-text {
+    display: flex;
+    flex-direction: column;
+    line-height: 1.15;
+    white-space: nowrap;
+}
+
+.fi-topbar-logo-title {
+    display: flex;
+    align-items: center;
+    gap: 0.15rem;
+    font-size: 0.95rem;
+    font-weight: 900;
+    letter-spacing: -0.02em;
+}
+
+.fi-logo-market {
+    color: #ffffff;
+}
+
+.fi-logo-hub {
+    color: var(--fi-admin-brand);
+}
+
+.fi-topbar-logo-subtitle {
+    font-size: 0.58rem;
+    font-weight: 700;
+    color: var(--fi-admin-text-soft);
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+/* ============================================
+   SIDEBAR TOGGLE BUTTON
+   ============================================ */
+.fi-sidebar-toggle-btn {
+    border-radius: 10px !important;
+    min-height: 40px !important;
+    min-width: 40px !important;
+    padding: 0.5rem !important;
+    background: var(--fi-admin-surface) !important;
+    border: 1px solid var(--fi-admin-border) !important;
+    color: var(--fi-admin-text-soft) !important;
+    transition: all 0.15s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+    flex-shrink: 0 !important;
+    cursor: pointer !important;
+}
+
+.fi-sidebar-toggle-btn:hover {
+    background: var(--fi-admin-surface-hover) !important;
+    border-color: var(--fi-admin-border-strong) !important;
+    color: var(--fi-admin-text) !important;
+}
+
+/* ============================================
+   LANGUAGE SWITCH BUTTON
+   ============================================ */
+.fi-topbar-lang-btn {
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.35rem !important;
+    padding: 0.4rem 0.625rem !important;
+    border-radius: 10px !important;
+    background: var(--fi-admin-surface) !important;
+    border: 1px solid var(--fi-admin-border) !important;
+    color: var(--fi-admin-text-soft) !important;
+    font-size: 0.72rem !important;
+    font-weight: 800 !important;
+    text-decoration: none !important;
+    white-space: nowrap !important;
+    transition: all 0.15s ease !important;
+    flex-shrink: 0 !important;
+}
+
+.fi-topbar-lang-btn:hover {
+    background: var(--fi-admin-surface-hover) !important;
+    border-color: var(--fi-admin-border-strong) !important;
+    color: var(--fi-admin-text) !important;
+}
+
+/* ============================================
+   USER MENU
+   ============================================ */
+.fi-topbar-right .fi-user-menu-trigger {
+    border-radius: 10px !important;
+    min-height: 40px !important;
+    padding: 0.4rem 0.75rem !important;
+    background: var(--fi-admin-surface) !important;
+    border: 1px solid var(--fi-admin-border) !important;
+    color: var(--fi-admin-text-soft) !important;
+    transition: all 0.15s ease !important;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+}
+
+.fi-topbar-right .fi-user-menu-trigger:hover {
+    background: var(--fi-admin-surface-hover) !important;
+    border-color: var(--fi-admin-border-strong) !important;
+    color: var(--fi-admin-text) !important;
+}
+
+/* User dropdown - opens below */
+.fi-user-menu .fi-dropdown-panel,
+.fi-topbar-right .fi-dropdown-panel {
+    position: absolute !important;
+    top: calc(100% + 8px) !important;
+    inset-inline-end: 0 !important;
+    z-index: 200 !important;
+    background: linear-gradient(180deg, var(--fi-admin-bg-2) 0%, var(--fi-admin-bg-1) 100%) !important;
+    border: 1px solid var(--fi-admin-border) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--fi-admin-shadow-heavy) !important;
+    min-width: 180px !important;
+}
+
+[dir="rtl"] .fi-user-menu .fi-dropdown-panel,
+[dir="rtl"] .fi-topbar-right .fi-dropdown-panel {
+    inset-inline-end: auto !important;
+    inset-inline-start: 0 !important;
+}
+
+/* ============================================
+   GLOBAL SEARCH
+   ============================================ */
+.fi-global-search-ctn {
+    position: relative;
+    width: 100%;
+}
+
+.fi-global-search-wrapper {
+    display: flex;
+    align-items: center;
+    width: 100%;
+    min-height: 42px;
+    padding: 0 0.875rem;
+    background: var(--fi-admin-surface);
+    border: 1px solid var(--fi-admin-border);
+    border-radius: 12px;
+    transition: all 0.2s ease;
+}
+
+.fi-global-search-wrapper:focus-within {
+    background: var(--fi-admin-surface-hover);
+    border-color: rgba(59, 130, 246, 0.4);
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.12);
+}
+
+.fi-global-search-icon {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: var(--fi-admin-text-soft);
+    flex-shrink: 0;
+}
+
+.fi-global-search-input {
+    flex: 1;
+    min-width: 0;
+    border: none;
+    background: transparent;
+    padding: 0.5rem 0.625rem;
+    font-size: 0.85rem;
+    color: var(--fi-admin-text);
+    outline: none;
+}
+
+.fi-global-search-input::placeholder {
+    color: var(--fi-admin-text-soft);
+    opacity: 0.7;
+}
+
+/* ============================================
+   SEARCH RESULTS - Dropdown
+   ============================================ */
+.fi-global-search-results {
+    position: absolute;
+    top: calc(100% + 8px);
+    inset-inline-end: 0;
+    width: min(100vw - 2rem, 420px);
+    max-height: 50vh;
+    overflow: auto;
+    background: linear-gradient(180deg, var(--fi-admin-bg-2) 0%, var(--fi-admin-bg-1) 100%);
+    border: 1px solid var(--fi-admin-border);
+    border-radius: 12px;
+    box-shadow: var(--fi-admin-shadow-heavy);
+    z-index: 100;
+}
+
+[dir="rtl"] .fi-global-search-results {
+    inset-inline-end: auto;
+    inset-inline-start: 0;
+}
+
+.fi-global-search-empty {
+    padding: 1.25rem;
+    text-align: center;
+    color: var(--fi-admin-text-soft);
+}
+
+.fi-global-search-group-label {
+    font-size: 0.62rem;
+    font-weight: 800;
+    text-transform: uppercase;
+    letter-spacing: 0.08em;
+    color: var(--fi-admin-brand);
+    padding: 0.5rem 0.75rem 0.35rem;
+    background: rgba(245, 158, 11, 0.06);
+}
+
+.fi-global-search-group-items {
+    list-style: none;
+    padding: 0 0.3rem 0.3rem;
+}
+
+.fi-global-search-result-link {
+    display: flex;
+    flex-direction: column;
+    gap: 0.15rem;
+    padding: 0.45rem 0.6rem;
+    border-radius: 8px;
+    text-decoration: none;
+    transition: background 0.12s ease;
+}
+
+.fi-global-search-result-link:hover {
+    background: var(--fi-admin-surface-hover);
+}
+
+.fi-global-search-result-title {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--fi-admin-text);
+}
+
+.fi-global-search-result-details {
+    font-size: 0.7rem;
+    color: var(--fi-admin-text-soft);
+}
+
+/* ============================================
+   GENERAL DROPDOWN STYLES
+   ============================================ */
+.fi-dropdown-panel {
+    background: linear-gradient(180deg, var(--fi-admin-bg-2) 0%, var(--fi-admin-bg-1) 100%) !important;
+    border: 1px solid var(--fi-admin-border) !important;
+    border-radius: 12px !important;
+    box-shadow: var(--fi-admin-shadow-heavy) !important;
+    overflow: hidden !important;
+}
+
+.fi-dropdown-item {
+    border-radius: 8px;
+    margin: 0.2rem;
+    padding: 0.4rem 0.625rem;
+    color: var(--fi-admin-text);
+    transition: background 0.12s ease;
+}
+
+.fi-dropdown-item:hover {
+    background: var(--fi-admin-surface-hover);
+}
+
+/* ============================================
+   USER AVATAR
+   ============================================ */
+.fi-user-avatar {
+    border-radius: 50% !important;
+    border: 2px solid var(--fi-admin-primary) !important;
+    padding: 2px !important;
+    background: var(--fi-admin-surface) !important;
+}
+
+/* ============================================
+   SIDEBAR
+   ============================================ */
+.fi-sidebar {
+    width: var(--sidebar-width) !important;
+    background: var(--fi-admin-bg-1) !important;
+    border-inline-end: 1px solid var(--fi-admin-border) !important;
+}
+
+.fi-sidebar-item-active > a {
+    background: rgba(59, 130, 246, 0.1) !important;
+    border-radius: 12px;
+}
+
+
+/* ============================================
+   SPA PAGE TRANSITIONS (Livewire Navigate)
+   ============================================ */
+[wire\:navigate] {
+    transition: opacity 0.15s ease !important;
+}
+
+.fi-main-ctn {
+    animation: pageSlideIn 0.18s cubic-bezier(0.22, 1, 0.36, 1) both;
+}
+
+@keyframes pageSlideIn {
+    from {
+        opacity: 0;
+        transform: translateY(8px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* ============================================
+   RESPONSIVE
+   ============================================ */
+@media (max-width: 900px) {
+    .fi-topbar-center {
+        display: none !important;
+    }
+}
+
+@media (max-width: 640px) {
+    .fi-topbar {
+        padding: 0.5rem 0.875rem !important;
+        gap: 0.5rem !important;
+    }
+
+    .fi-topbar-logo-text {
+        display: none !important;
+    }
+
+    .fi-topbar-store-btn span {
+        display: none !important;
+    }
+
+    .fi-topbar-logo {
+        padding: 0.35rem !important;
+    }
+
+    .fi-topbar-lang-btn span {
+        display: none !important;
+    }
+
+    .fi-topbar-lang-btn {
+        min-width: 36px !important;
+        justify-content: center !important;
+    }
+}

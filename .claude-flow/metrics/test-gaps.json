@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-05-10T08:08:21.491Z",
+  "mode": "headless",
+  "workerType": "testgaps",
+  "model": "sonnet",
+  "durationMs": 198021,
+  "executionId": "testgaps_1778400303470_igt50z",
+  "success": false,
+  "findings": {
+    "sections": [],
+    "codeBlocks": []
+  },
+  "rawOutputPreview": "Failed to authenticate. API Error: 401 该令牌已过期 (request id: 20260510160818406293567eZIRnSmZ)\n",
+  "rawOutputLength": 92
+}

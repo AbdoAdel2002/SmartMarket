@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-05-10T08:19:07.576Z",
+  "mode": "headless",
+  "workerType": "audit",
+  "model": "haiku",
+  "durationMs": 194822,
+  "executionId": "audit_1778400952754_5xdnn5",
+  "success": false,
+  "findings": {
+    "parseError": true,
+    "rawOutput": "Failed to authenticate. API Error: 401 该令牌已过期 (request id: 20260510161904255202539Q7sOhnqS)\n"
+  },
+  "rawOutputPreview": "Failed to authenticate. API Error: 401 该令牌已过期 (request id: 20260510161904255202539Q7sOhnqS)\n",
+  "rawOutputLength": 92
+}

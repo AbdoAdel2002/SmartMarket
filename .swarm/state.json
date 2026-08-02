@@ -1,0 +1,8 @@
+{
+  "id": "swarm-1778398518454-prr6bs",
+  "topology": "hierarchical-mesh",
+  "maxAgents": 15,
+  "strategy": "development",
+  "initializedAt": "2026-05-10T07:35:18.454Z",
+  "status": "ready"
+}

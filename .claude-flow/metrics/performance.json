@@ -1,0 +1,15 @@
+{
+  "timestamp": "2026-05-10T08:17:36.118Z",
+  "mode": "headless",
+  "workerType": "optimize",
+  "model": "sonnet",
+  "durationMs": 192053,
+  "executionId": "optimize_1778400864065_451jtp",
+  "success": false,
+  "findings": {
+    "sections": [],
+    "codeBlocks": []
+  },
+  "rawOutputPreview": "Failed to authenticate. API Error: 401 该令牌已过期 (request id: 2026051016173377548599jqR2q0Mh)\n",
+  "rawOutputLength": 91
+}
